@@ -173,7 +173,7 @@ section{position:relative;padding:110px 22px;max-width:1140px;margin:0 auto}
 /* ---------- hero ---------- */
 #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:80px}
 .hero-date{font-size:13px;letter-spacing:6px;text-transform:uppercase;color:var(--lilac-d);font-weight:800;opacity:0;animation:up .9s .2s forwards}
-.hero-name{font-family:'Great Vibes';font-size:clamp(64px,13vw,150px);line-height:1;margin:10px 0 0;
+.hero-name{font-family:'Great Vibes';font-size:clamp(64px,13vw,150px);line-height:1.25;margin:14px 0 0;padding:.08em .15em 0;overflow:visible;
   background:linear-gradient(90deg,var(--rose-d),var(--lilac-d),var(--rose-d));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shine 6s linear infinite,up .9s .5s forwards;opacity:0;transform-style:preserve-3d;transition:transform .1s;will-change:transform}
 @keyframes shine{to{background-position:200% center}}
@@ -213,19 +213,46 @@ section{position:relative;padding:110px 22px;max-width:1140px;margin:0 auto}
 
 /* ---------- cake ---------- */
 #cake-sec{text-align:center}
-.stage{position:relative;width:min(400px,90vw);margin:0 auto;padding-top:64px}
-.cake{position:relative;filter:drop-shadow(0 30px 34px rgba(120,80,140,.24))}
-.layer{position:relative;margin:0 auto;border-radius:20px 20px 12px 12px}
-.layer.t{width:56%;height:74px;background:linear-gradient(#ffb1cf,#ff96c1);z-index:3}
-.layer.m{width:78%;height:82px;background:linear-gradient(#d3c3ff,#bfa9ff);margin-top:-8px;z-index:2}
-.layer.b{width:100%;height:92px;background:linear-gradient(#ffdcc4,#ffcaa8);margin-top:-8px;z-index:1;border-radius:20px 20px 44px 44px}
-.drip{position:absolute;top:0;left:0;right:0;height:28px;border-radius:20px 20px 0 0;background:
- radial-gradient(circle at 10% 100%,#fff 10px,transparent 11px),radial-gradient(circle at 28% 100%,#fff 8px,transparent 9px),
- radial-gradient(circle at 50% 100%,#fff 13px,transparent 14px),radial-gradient(circle at 72% 100%,#fff 8px,transparent 9px),
- radial-gradient(circle at 90% 100%,#fff 10px,transparent 11px),#fff}
-.spr{position:absolute;inset:28px 12px 10px;opacity:.75;border-radius:12px;background-image:radial-gradient(#ff4f9a 2px,transparent 2.6px),radial-gradient(#8f6bff 2px,transparent 2.6px),radial-gradient(#ffb347 2px,transparent 2.6px);background-size:40px 26px,46px 30px,54px 34px;background-position:0 0,15px 12px,30px 6px}
-.plate{width:118%;height:24px;margin:-6px 0 0 -9%;background:linear-gradient(#fff,#efe3ff);border-radius:50%;box-shadow:0 14px 24px rgba(120,80,140,.16)}
-.candles{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:24px;z-index:5}
+.stage{position:relative;width:min(400px,90vw);margin:0 auto;padding-top:72px}
+.cake{position:relative;filter:drop-shadow(0 26px 30px rgba(120,80,140,.28))}
+.tier{position:relative;margin:0 auto}
+.tier .side{position:relative;width:100%;height:100%;border-radius:0 0 50% 50%/0 0 16px 16px;
+  background:linear-gradient(90deg,var(--s2) 0%,var(--s1) 18%,var(--s0) 42%,var(--s1) 68%,var(--s2) 100%);
+  box-shadow:inset 0 -14px 18px rgba(80,40,90,.18),inset 0 8px 10px rgba(255,255,255,.25)}
+.tier .top{position:absolute;left:0;right:0;top:-15px;height:30px;border-radius:50%;z-index:3;
+  background:radial-gradient(ellipse at 45% 35%,#fff 0%,#fff9fc 45%,#f3e6f7 100%);
+  box-shadow:inset 0 -3px 6px rgba(120,80,140,.12)}
+.tier .drip{position:absolute;left:0;right:0;top:0;height:44px;z-index:2;
+  background:
+   radial-gradient(circle at 6% 14px,#fff 9px,transparent 10px),radial-gradient(circle at 17% 12px,#fff 6px,transparent 7px),
+   radial-gradient(circle at 30% 16px,#fff 12px,transparent 13px),radial-gradient(circle at 44% 12px,#fff 7px,transparent 8px),
+   radial-gradient(circle at 57% 18px,#fff 13px,transparent 14px),radial-gradient(circle at 71% 12px,#fff 7px,transparent 8px),
+   radial-gradient(circle at 84% 15px,#fff 10px,transparent 11px),radial-gradient(circle at 95% 12px,#fff 6px,transparent 7px),
+   linear-gradient(#fff 0 14px,transparent 14px);
+  filter:drop-shadow(0 2px 2px rgba(120,80,140,.16))}
+.tier .beads{position:absolute;left:4%;right:4%;bottom:-6px;height:12px;z-index:4;
+  background:radial-gradient(circle at 6px 6px,#fff 4.2px,rgba(255,255,255,.0) 5px) 0 0/13px 12px repeat-x;
+  filter:drop-shadow(0 1px 1px rgba(120,80,140,.25))}
+.tier.t{width:52%;height:82px;--s0:#ffc2d9;--s1:#ffa2c6;--s2:#f07aa8;z-index:3}
+.tier.m{width:74%;height:94px;--s0:#dcd0ff;--s1:#c6b2ff;--s2:#a58cf0;margin-top:2px;z-index:2}
+.tier.b{width:100%;height:106px;--s0:#ffe4cf;--s1:#ffd0b0;--s2:#f5b58c;margin-top:2px;z-index:1}
+.tier.b .side{border-radius:0 0 50% 50%/0 0 22px 22px}
+.cherry{position:absolute;width:16px;height:16px;border-radius:50%;z-index:5;
+  background:radial-gradient(circle at 35% 30%,#ff8f8f 0%,#e5203f 45%,#a8102a 100%);box-shadow:0 2px 4px rgba(90,20,30,.35)}
+.cherry::after{content:"";position:absolute;left:52%;top:-9px;width:2px;height:10px;background:#4e8a3c;border-radius:2px;transform:rotate(18deg)}
+.tier.t .cherry:nth-of-type(1){left:14%;top:-18px}.tier.t .cherry:nth-of-type(2){left:44%;top:-22px}.tier.t .cherry:nth-of-type(3){left:76%;top:-17px}
+.tier.m .cherry:nth-of-type(1){left:6%;top:-16px}.tier.m .cherry:nth-of-type(2){left:86%;top:-15px}
+.tier.b .cherry:nth-of-type(1){left:4%;top:-14px}.tier.b .cherry:nth-of-type(2){left:90%;top:-13px}
+.sprk{position:absolute;inset:38px 10% 20px;z-index:2;opacity:.85;pointer-events:none;
+  background-image:linear-gradient(35deg,#ff4f9a 0 55%,transparent 55%),linear-gradient(-40deg,#8f6bff 0 55%,transparent 55%),linear-gradient(15deg,#ffb347 0 55%,transparent 55%),linear-gradient(-15deg,#5fd6b8 0 55%,transparent 55%);
+  background-size:7px 3px,7px 3px,7px 3px,7px 3px;background-repeat:no-repeat;
+  background-position:12% 30%,34% 62%,58% 22%,80% 55%}
+.cake-name{position:absolute;left:0;right:0;top:44px;z-index:4;font-family:'Great Vibes',cursive;font-size:34px;line-height:1;color:#5a2a3a;text-shadow:0 1px 0 rgba(255,255,255,.6),0 2px 3px rgba(60,20,40,.25);pointer-events:none}
+.plate{position:relative;width:126%;height:36px;margin:-14px 0 0 -13%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 40%,#fff 0%,#fbf5ff 55%,#e7dcf5 100%);
+  box-shadow:0 3px 0 #d9cbee,0 16px 26px rgba(120,80,140,.18);z-index:0}
+.plate::before{content:"";position:absolute;inset:6px 8%;border-radius:50%;border:1.5px solid rgba(180,150,220,.35)}
+.candles{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:center;gap:24px;z-index:5}
 .candle{position:relative;width:14px;height:60px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 6px,var(--c) 6px 12px)}
 .candle .wick{position:absolute;top:-8px;left:50%;width:2px;height:9px;background:#5a4a60;transform:translateX(-50%)}
 .flame{position:absolute;top:-32px;left:50%;width:16px;height:28px;transform:translateX(-50%);background:radial-gradient(circle at 50% 80%,#fff 0%,#ffe27a 30%,#ff9d3d 60%,transparent 72%);border-radius:50%/60% 60% 40% 40%;animation:flick .18s ease-in-out infinite alternate;transform-origin:bottom;transition:opacity .35s,transform .35s;filter:drop-shadow(0 0 8px rgba(255,180,60,.8))}
@@ -265,19 +292,22 @@ section{position:relative;padding:110px 22px;max-width:1140px;margin:0 auto}
 
 /* ---------- gallery ---------- */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
-.pola{background:#fff;padding:12px 12px 48px;border-radius:6px;box-shadow:0 16px 40px rgba(120,80,140,.18);transform:rotate(var(--r));transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;position:relative;cursor:pointer}
+.pola{background:#fff;padding:12px 12px 14px;border-radius:6px;box-shadow:0 16px 40px rgba(120,80,140,.18);transform:rotate(var(--r));transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;position:relative;cursor:pointer}
 .pola:hover{transform:rotate(0) scale(1.06);z-index:2;box-shadow:0 30px 60px rgba(120,80,140,.28)}
 .pola .img{aspect-ratio:1;border-radius:4px;background:linear-gradient(135deg,#ffe3ef,#eadfff);display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden}
-.pola .img img{width:100%;height:100%;object-fit:cover;display:block}
-.pola .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:'Great Vibes';font-size:22px;color:var(--ink)}
+.pola .img img,.pola .img video{width:100%;height:100%;object-fit:cover;display:block}
+.pola .vid{position:absolute;top:20px;right:20px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:99px;font-family:'Nunito'}
+.pola .cap{margin-top:12px;min-height:26px;text-align:center;font-family:'Great Vibes';font-size:22px;line-height:1.15;color:var(--ink);word-wrap:break-word}
+.pola .cap.long{font-size:17px;line-height:1.25}
 .pola .tape{position:absolute;top:-10px;left:50%;width:76px;height:22px;background:rgba(255,200,230,.75);transform:translateX(-50%) rotate(-3deg);border-radius:2px}
 #lightbox{position:fixed;inset:0;z-index:80;background:rgba(40,20,50,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.4s}
 #lightbox.on{opacity:1;visibility:visible}
-#lightbox .lb{background:#fff;padding:16px 16px 60px;border-radius:8px;max-width:min(560px,90vw);transform:scale(.8);transition:transform .4s cubic-bezier(.34,1.56,.64,1);position:relative}
+#lightbox .lb{background:#fff;padding:16px;border-radius:8px;max-width:min(560px,90vw);transform:scale(.8);transition:transform .4s cubic-bezier(.34,1.56,.64,1);position:relative}
 #lightbox.on .lb{transform:scale(1)}
 #lightbox .lb .im{aspect-ratio:1;max-height:70vh;width:100%;background:linear-gradient(135deg,#ffe3ef,#eadfff);display:flex;align-items:center;justify-content:center;font-size:110px;overflow:hidden;border-radius:4px}
-#lightbox .lb .im img{width:100%;height:100%;object-fit:cover}
-#lightbox .lb .c{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:'Great Vibes';font-size:30px;color:var(--ink)}
+#lightbox .lb .im img,#lightbox .lb .im video{width:100%;height:100%;object-fit:contain;background:#111}
+#lightbox .lb .c{margin-top:14px;text-align:center;font-family:'Great Vibes';font-size:28px;line-height:1.15;color:var(--ink);max-width:520px}
+#lightbox .lb .c.long{font-size:20px;line-height:1.3}
 #lightbox .x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;background:var(--rose-d);color:#fff;border:0;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(255,79,154,.4)}
 
 /* ---------- letter ---------- */
@@ -320,8 +350,8 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 <!-- COUNTDOWN LOCK -->
 <div id="lock">
   <div class="lk">🔒</div>
-  <h2>Not <em>yet</em>, Sanskriti.</h2>
-  <p>This page unlocks exactly at midnight on your birthday. Patience — it's worth it. Come back then. 🎂</p>
+  <h2>Ummm… huhh👀? <em>Not now</em>, Sanskriti</h2>
+  <p>You’re a little early. Try again at midnight. 🎂</p>
   <div class="cd">
     <div class="card"><b id="cd-d">0</b><span>days</span></div>
     <div class="card"><b id="cd-h">0</b><span>hours</span></div>
@@ -350,11 +380,11 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
   <div class="kicker">Special delivery</div>
   <div class="env" id="env">
     <div class="back"></div>
-    <div class="paper"><div class="l1">Dear Sanskriti,</div><div class="l2">Someone made you something.<br>Open it. 🎂</div></div>
+    <div class="paper"><div class="l1">Dear Sanskriti,</div><div class="l2">Someone made you something.<br>Not because I had to… but because some people deserve a little corner of the internet dedicated entirely to them.<br>Open it. 🎂</div></div>
     <div class="front"></div>
     <div class="bottom"></div>
     <div class="flap"></div>
-    <div class="addr"><small>To</small><b>Dearest Sanskriti</b><i>Somewhere lovely, on 2nd Sept</i></div>
+    <div class="addr"><small>To</small><b>Dearest Sanskriti</b><i>Somewhere in the middle of last year… a friendship happened.</i></div>. <!-- Somewhere lovely, on 2nd Sept -->
     <div class="stamp">🌸<em>1ST CLASS</em></div>
     <div class="post">SEALED<br>WITH<br>LOVE</div>
     <div class="seal">S</div>
@@ -400,7 +430,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 <section id="count" class="reveal">
   <span class="kicker">The friendship clock</span>
   <h2 class="title">We've been friends for <em>exactly</em>…</h2>
-  <p class="sub">From that last stretch of first semester till this very second. It's still counting. It's not planning to stop.</p>
+  <p class="sub">Funny thing, we didn't even talk at first. Ek dost ne bola "isko project me add kar lo", maine kar liya, bas. Phir kab baatein shuru hui, kab close ho gaye, honestly I don't remember the moment. Bas ho gaya. Still counting from that day. Still not planning to stop.</p>
   <div class="counter">
     <div class="tile card"><div class="n" id="d">0</div><div class="l">Days</div></div>
     <div class="tile card"><div class="n" id="h">0</div><div class="l">Hours</div></div>
@@ -408,12 +438,13 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
     <div class="tile card"><div class="n" id="s">0</div><div class="l">Seconds</div></div>
   </div>
   <p class="since">Counting since <b id="since"></b> 🌱</p>
+  <p class="sub" style="margin-top:22px">Numbers are approximate. The cold coffee one is not.</p>
   <div class="stats">
-    <div class="chip">☕ <b id="st1">0</b>+ chai &amp; coffee breaks</div>
-    <div class="chip">😂 <b id="st2">0</b>+ laughs (a serious underestimate)</div>
-    <div class="chip">🍕 <b id="st3">0</b>+ food missions</div>
-    <div class="chip">🎧 <b id="st4">0</b>+ songs shared</div>
-    <div class="chip">💬 <b id="st5">0</b>+ real conversations</div>
+    <div class="chip">🥤 1 fixed order: cold coffee at A's Burger, har baar</div>
+    <div class="chip">🍔 A's Burger visits: itne ki loyalty card milna chahiye</div>
+    <div class="chip">📌 1 project, jahan se sab shuru hua</div>
+    <div class="chip">💬 Conversations: ginne ki koshish ki, give up kar diya</div>
+    <div class="chip">😂 Laughs: uncounted, but you know</div>
   </div>
 </section>
 
@@ -425,9 +456,9 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
   <div class="stage">
     <div class="candles" id="candles"></div>
     <div class="cake">
-      <div class="layer t"><div class="drip"></div><div class="spr"></div></div>
-      <div class="layer m"><div class="drip"></div><div class="spr"></div></div>
-      <div class="layer b"><div class="drip"></div><div class="spr"></div></div>
+      <div class="tier t"><div class="top"></div><div class="side"><div class="drip"></div><div class="sprk"></div></div><div class="beads"></div><i class="cherry"></i><i class="cherry"></i><i class="cherry"></i></div>
+      <div class="tier m"><div class="top"></div><div class="side"><div class="drip"></div><div class="cake-name">Sanskriti</div></div><div class="beads"></div><i class="cherry"></i><i class="cherry"></i></div>
+      <div class="tier b"><div class="top"></div><div class="side"><div class="drip"></div><div class="sprk"></div></div><div class="beads"></div><i class="cherry"></i><i class="cherry"></i></div>
       <div class="plate"></div>
     </div>
   </div>
@@ -472,7 +503,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 <section id="gal" class="reveal">
   <span class="kicker">Proof it happened</span>
   <h2 class="title">Little <em>memories</em></h2>
-  <p class="sub">A year's worth of moments. Tap any to make it bigger. (The best photos are still coming — good things take time.)</p>
+  <p class="sub">Hum dono me se koi bhi photo lene wala nahi hai, toh jitni mili, utni hi sahi. Tap any to make it bigger. Baaki moments dimaag me saved hain.</p>
   <div class="gallery" id="gallery"></div>
 </section>
 <div id="lightbox"><div class="lb"><button class="x" id="lb-x">✕</button><div class="im" id="lb-im"></div><div class="c" id="lb-c"></div></div></div>
@@ -500,7 +531,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
   <div class="tree-wrap">
     <canvas id="tree"></canvas>
   </div>
-  <div class="tree-msg" id="tree-msg"><div class="a">Happy Birthday, Sanskriti</div><div class="b">Here's to many more seasons of this. — Tilak 💛</div></div>
+  <div class="tree-msg" id="tree-msg"><div class="a">Happy Birthday, Sanskriti</div><div class="b">Ye ped us din laga tha jab ek project me ek naam add hua tha. Dekho kahan tak aa gaya. Here's to many more seasons of this. Tilak 💛</div></div>
   <div class="tree-hint" id="tree-hint">tap the tree to make it bloom again 🌸</div>
   <div class="hero-cta" style="opacity:1;animation:none;margin-top:26px">
     <a class="btn p" id="reply-btn" href="#" target="_blank" rel="noopener">Reply to Tilak 💬</a>
@@ -619,7 +650,7 @@ const START=new Date(CONFIG.friendshipStart.includes('T')?CONFIG.friendshipStart
 $('#since').textContent=START.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 function tick(){const diff=Math.max(0,Date.now()-START);const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
   $('#d').textContent=d.toLocaleString();$('#h').textContent=h;$('#m').textContent=m;$('#s').textContent=s;
-  $('#st1').textContent=Math.floor(d*.6);$('#st2').textContent=(d*3).toLocaleString();$('#st3').textContent=Math.floor(d/7);$('#st4').textContent=Math.floor(d*1.2);$('#st5').textContent=Math.floor(d*.8);}
+  }
 tick();setInterval(tick,1000);
 
 /* ---------- cake ---------- */
@@ -650,10 +681,13 @@ $('#mic').addEventListener('click',async()=>{if(blown)return;const st=$('#mic-st
     if(seen===CONFIG.notes.length&&idx===CONFIG.notes.length)burst(160,innerWidth/2,innerHeight/2);});})();
 
 /* ---------- gallery + lightbox ---------- */
-$('#gallery').innerHTML=CONFIG.photos.map((p,i)=>`<div class="pola" data-i="${i}" style="--r:${(i%2?1:-1)*(1.5+Math.random()*2.5)}deg"><div class="tape"></div><div class="img">${p.src?`<img src="${p.src}" alt="${p.cap}" loading="lazy">`:p.emo}</div><div class="cap">${p.cap}</div></div>`).join('');
-$$('.pola').forEach(el=>el.addEventListener('click',()=>{const p=CONFIG.photos[el.dataset.i];$('#lb-im').innerHTML=p.src?`<img src="${p.src}" alt="">`:p.emo;$('#lb-c').textContent=p.cap;$('#lightbox').classList.add('on');}));
-$('#lb-x').addEventListener('click',()=>$('#lightbox').classList.remove('on'));
-$('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')$('#lightbox').classList.remove('on');});
+const isVid=src=>/\.(mp4|webm|mov)$/i.test(src||'');
+const media=(p,big)=>!p.src?p.emo:isVid(p.src)?`<video src="${p.src}" ${big?'controls autoplay':'muted loop autoplay'} playsinline preload="metadata"></video>`:`<img src="${p.src}" alt="" ${big?'':'loading="lazy"'}>`;
+$('#gallery').innerHTML=CONFIG.photos.map((p,i)=>`<div class="pola" data-i="${i}" style="--r:${(i%2?1:-1)*(1.5+Math.random()*2.5)}deg"><div class="tape"></div><div class="img">${media(p)}</div>${isVid(p.src)?'<span class="vid">▶ VIDEO</span>':''}<div class="cap${p.cap.length>26?' long':''}">${p.cap}</div></div>`).join('');
+$$('.pola').forEach(el=>el.addEventListener('click',()=>{const p=CONFIG.photos[el.dataset.i];$('#lb-im').innerHTML=media(p,true);const c=$('#lb-c');c.textContent=p.cap;c.classList.toggle('long',p.cap.length>26);$('#lightbox').classList.add('on');}));
+const lbClose=()=>{$('#lightbox').classList.remove('on');setTimeout(()=>{$('#lb-im').innerHTML=''},400)};
+$('#lb-x').addEventListener('click',lbClose);
+$('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')lbClose();});
 
 /* ---------- letter (typewriter on reveal) ---------- */
 $('#letter-sign').textContent=CONFIG.sign;$('#letter-ps').textContent=CONFIG.ps;
