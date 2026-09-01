@@ -49,12 +49,16 @@ const CONFIG = {
   // Photos — put image files next to this index.html and set src, e.g. "photos/1.jpg". "" keeps a placeholder.
   photos: [
     {src:"photos/1.jpg", cap:"ydd h ye photo🙂 eiditng skills😎", emo:"🎓"},
-    {src:"photos/9.jpg", cap:"", emo:"🤖"},
+    {src:"photos/9.jpg", cap:"Campus, dhoop, aur tum poster ki tarah khadi ho 🌿✨", emo:"🌿"},
     {src:"photos/3.jpg", cap:"Explore karne ke chakkar me", emo:"🧭"},
     {src:"photos/4.jpg", cap:"AI Summit. Mera faltu idea, tumhara saath.", emo:"🎪"},
     {src:"photos/5.jpg", cap:"Movies Time🥹", emo:"🎬"},
     {src:"photos/6.jpg", cap:"No caption😂", emo:"😂"},
     {src:"photos/7.jpg", cap:"Aapke cute cute baal.💁🏻‍♀️", emo:"🌿"},
+    {src:"photos/10.jpeg", cap:"Shreya ne pout sikhaya ya tumne? 😂", emo:"😘"},
+    {src:"photos/11.jpeg", cap:"Tum aur Shreya. Hearts filter zaroori tha 💕", emo:"💕"},
+    {src:"photos/13.jpeg", cap:"Meri behen, tumhari girlfriend. Laughing Buddha ki dukaan 😎", emo:"😎"},
+    {src:"photos/14.mp4", cap:"Camera on hai, tumhe pata nahi. Sabse asli wali tum 🎥💛", emo:"🎥"},
   ],
 
   // The letter — each string is a paragraph
